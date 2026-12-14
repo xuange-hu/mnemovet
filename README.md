@@ -1,5 +1,10 @@
 # mnemovet
 
+[![ci](https://github.com/xuange-hu/mnemovet/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/mnemovet/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+
 > **AI Agent 供应链安全** · 零依赖 · 证据式输出 · 两种格式同一结论
 
 ## 定位（一句话）
@@ -7,6 +12,17 @@
 
 ## 市场痛点
 agent 会反复读取同一份指令文件；一次写入可跨会话持续生效。人工审 README 不会想到审 .cursorrules。
+
+## 安装
+
+```bash
+git clone https://github.com/xuange-hu/mnemovet
+cd mnemovet
+pip install -e .
+mnemovet --help
+```
+
+装完就有 `mnemovet` 命令；也可以不装，直接 `python -m mnemovet`。
 
 ## 三步跑通
 
