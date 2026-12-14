@@ -1,0 +1,6 @@
+# mnemovet 关注的文件（文件名匹配）
+watch:
+  - AGENTS.md
+  - CLAUDE.md
+  - .cursorrules
+  - memory/*.md
