@@ -120,12 +120,18 @@ def scan_text(text: str, source: str) -> list[Finding]:
 def scan_path(root: str) -> Report:
     """Scan persistent-instruction files under root. Absence of findings != safe."""
     report = Report()
+    if not os.path.exists(root):
+        report.errors.append(f"{root}: path does not exist")
+        return report
     targets: list[str] = []
-    for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
-        for name in filenames:
-            if is_persistent_file(name):
-                targets.append(os.path.join(dirpath, name))
+    if os.path.isfile(root):
+        targets = [root]
+    else:
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+            for name in filenames:
+                if is_persistent_file(name):
+                    targets.append(os.path.join(dirpath, name))
     for path in sorted(targets):
         try:
             with open(path, encoding="utf-8", errors="replace") as fh:

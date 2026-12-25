@@ -71,3 +71,9 @@ def test_cli_demo_all_formats(tmp_path):
     payload = json.loads(j.stdout)
     assert payload["finding_count"] >= 3
     assert "<!doctype html>" in (out / "report.html").read_text(encoding="utf-8")
+
+def test_missing_path_reports_error_and_cli_exits_two(tmp_path):
+    from mnemovet.__main__ import main
+    missing = str(tmp_path / "does-not-exist")
+    assert scan_path(missing).errors
+    assert main(["scan", missing]) == 2

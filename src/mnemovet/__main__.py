@@ -52,6 +52,8 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"wrote {args.output}")
             else:
                 print(text)
+        if report.errors:
+            return 2
         return _exit_code(report, args.fail_on)
     # demo
     os.makedirs(args.dir, exist_ok=True)
